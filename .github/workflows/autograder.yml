@@ -1,0 +1,42 @@
+name: Autograder — OOP80US Practical 1
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install C++ toolchain
+        run: sudo apt-get update && sudo apt-get install -y g++
+
+      - name: Compile welcome.cpp
+        run: |
+          g++ -Wall -Wextra -o welcome welcome.cpp
+          echo "::notice::Compilation succeeded"
+
+      - name: Test Task 1 — program runs and produces output
+        run: |
+          OUTPUT=$(echo -e "Anna\n42" | ./welcome)
+          echo "Program output:"
+          echo "$OUTPUT"
+          echo "$OUTPUT" | grep -q "Hello" && echo "::notice::PASS: greeting printed"
+          echo "$OUTPUT" | grep -q "Anna" && echo "::notice::PASS: name echoed back"
+          echo "$OUTPUT" | grep -q "47" && echo "::notice::PASS: 42 + 5 = 47 computed"
+
+      - name: Test Task 3 — modified program features
+        continue-on-error: true
+        run: |
+          OUTPUT=$(echo -e "Anna\n42\n21" | ./welcome 2>/dev/null || true)
+          echo "Task 3 output (if modified):"
+          echo "$OUTPUT"
+          echo "$OUTPUT" | grep -qi "years old" && echo "::notice::PASS: age line present"
+          echo "$OUTPUT" | grep -q "84" && echo "::notice::PASS: marks doubled (42*2=84)"
+
+      - name: Report
+        run: echo "Practical 1 autograder complete. See notices above for pass/fail per task."
