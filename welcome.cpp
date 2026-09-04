@@ -14,6 +14,7 @@ using namespace std;     // lets us use cout, cin without std::
 int main()               // main function - execution starts here
 {
     string name;         // variable declaration (data type: string)
+    int age = 0;
     int marks = 0;       // variable declaration + initialisation (int)
 
     // OUTPUT - prompt the user
@@ -21,15 +22,21 @@ int main()               // main function - execution starts here
     // INPUT - read the name
     cin >> name;
 
+    cout << "Enter your age: ";
+    cin >> age;
+
     cout << "Enter your marks: ";
     cin >> marks;        // INPUT - read the marks
 
     // PROCESSING - calculation
-    marks = marks + 5;
+    marks = marks * 2;
 
     // OUTPUT - result
     cout << "Hello " << name
          << "! Adjusted marks: " << marks << endl;
+         cout <<  "You are " << age <<  " years old and your adjusted marks are " << marks << "." << endl;
 
     return 0;            // return to the operating system
 }
+
+ 
